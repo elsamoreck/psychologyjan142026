@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What Not to Do When She Cancels</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E31C25;
+            --red-dark: #B8151C;
+            --black: #0A0A0A;
+            --off-black: #1A1A1A;
+            --off-black-2: #131313;
+            --white: #FFFFFF;
+            --off-white: #F5F5F5;
+            --gray: #888888;
+            --gray-dark: #555555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+            background: var(--black);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 50% 40%, rgba(227, 28, 37, 0.18) 0%, transparent 55%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            background: var(--red);
+            padding: 14px 32px;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .hero-badge span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 14px;
+            letter-spacing: 5px;
+            color: var(--white);
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(44px, 10vw, 105px);
+            line-height: 0.88;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.7s ease-out 0.1s backwards;
+        }
+
+        .hero h1 .accent {
+            color: var(--red);
+        }
+
+        .hero-sub {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 560px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.9s ease-out 0.25s backwards;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .scroll-cue .text {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--gray-dark);
+        }
+
+        .scroll-cue .line {
+            width: 2px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--red), transparent);
+        }
+
+        /* Content */
+        .content {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .intro {
+            padding: 100px 0 90px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .intro p {
+            font-size: 21px;
+            color: var(--off-white);
+            margin-bottom: 24px;
+        }
+
+        .intro p:first-child::first-letter {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 85px;
+            float: left;
+            line-height: 0.68;
+            margin-right: 16px;
+            margin-top: 16px;
+            color: var(--red);
+        }
+
+        /* Response Sections */
+        .response {
+            padding: 95px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            position: relative;
+        }
+
+        .response-bg {
+            position: absolute;
+            top: 50px;
+            right: -10px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 300px;
+            line-height: 0.7;
+            color: var(--off-black);
+            opacity: 0.5;
+            z-index: 0;
+            user-select: none;
+        }
+
+        .response-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .response-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .response-num {
+            width: 58px;
+            height: 58px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .response-num span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            color: var(--white);
+        }
+
+        .response-tag {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--gray);
+        }
+
+        .response h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 44px;
+            letter-spacing: 1px;
+            line-height: 0.96;
+            margin-bottom: 28px;
+        }
+
+        .response p {
+            font-size: 18px;
+            color: var(--off-white);
+            margin-bottom: 22px;
+        }
+
+        .response strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .response em {
+            color: var(--red);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* Example Box */
+        .example-box {
+            background: var(--off-black);
+            margin-top: 36px;
+            overflow: hidden;
+        }
+
+        .example-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            padding: 18px 26px;
+            background: var(--off-black-2);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .example-content {
+            padding: 24px 26px;
+        }
+
+        .example-text {
+            font-size: 15px;
+            padding: 14px 18px;
+            border-radius: 4px;
+            background: rgba(136, 136, 136, 0.1);
+            color: var(--gray);
+            border-left: 3px solid var(--gray-dark);
+            margin-bottom: 16px;
+            line-height: 1.7;
+        }
+
+        .example-text:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Damage Box */
+        .damage-box {
+            background: rgba(227, 28, 37, 0.08);
+            border-left: 4px solid var(--red);
+            padding: 26px 28px;
+            margin-top: 24px;
+        }
+
+        .damage-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            margin-bottom: 12px;
+        }
+
+        .damage-box p {
+            margin: 0;
+            font-size: 16px;
+            color: var(--off-white);
+        }
+
+        /* Bottom Block */
+        .bottom-block {
+            background: var(--red);
+            padding: 85px 50px;
+            margin: 80px -24px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .bottom-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .bottom-block p {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--white);
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 90px 0;
+            text-align: center;
+        }
+
+        .cta-content h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 38px;
+            letter-spacing: 2px;
+            color: var(--white);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .cta-content p {
+            font-size: 19px;
+            color: var(--off-white);
+            margin: 0;
+        }
+
+        .cta-content strong {
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 45px 24px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            color: var(--gray-dark);
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .response-bg {
+                font-size: 180px;
+                top: 80px;
+            }
+            
+            .bottom-block {
+                padding: 60px 28px;
+            }
+            
+            .cta-content h2 {
+                font-size: 28px;
+            }
+            
+            .cta-content p {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-badge">
+            <span>NEVER DO THIS</span>
+        </div>
+        <h1>WHAT NOT TO DO<br>WHEN SHE<br><span class="accent">CANCELS</span></h1>
+        <p class="hero-sub">She cancelled on you. Your response determines if you ever see her again. These four reactions guarantee you won't. Avoid them at all costs.</p>
+        <div class="scroll-cue">
+            <span class="text">DISCOVER</span>
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <div class="content">
+
+        <section class="intro">
+            <p>She texts you two hours before the date. "Hey, something came up and I can't make it tonight." Your stomach drops. You've been looking forward to this all week. Now you're sitting there staring at your phone, trying to figure out what to say. This moment is critical. Your response will either resurrect the possibility of seeing her or kill it permanently.</p>
+            <p>Most men respond in ways that guarantee she never reschedules. They're too understanding, too desperate, too emotional, or too accommodating. They think they're being nice or mature—but they're actually communicating low value and no self-respect. These four responses are the most common—and the most destructive. If she cancels and you do any of these, you've already lost her. Here's what not to do.</p>
+        </section>
+
+        <section class="response">
+            <div class="response-bg">01</div>
+            <div class="response-content">
+                <div class="response-header">
+                    <div class="response-num"><span>01</span></div>
+                    <span class="response-tag">DON'T DO THIS</span>
+                </div>
+                <h2>DON'T IMMEDIATELY OFFER TO RESCHEDULE</h2>
+                <p>The worst thing you can do when she cancels is immediately suggest another date. "No problem! How about Thursday?" "That's totally fine—when works better for you?" <strong>This communicates you're desperate for her time and that your schedule revolves around her availability.</strong></p>
+                <p>When you offer to reschedule right away, you remove all consequence for her canceling. She learns she can flake without losing access to you. <em>You've just trained her that your time has no value and she can treat you however she wants.</em></p>
+                <p>Don't chase. Don't offer alternatives. Let her earn another chance if she wants one.</p>
+                <div class="example-box">
+                    <h3>WHAT THIS LOOKS LIKE</h3>
+                    <div class="example-content">
+                        <div class="example-text">Her: "Hey I'm so sorry but I can't make it tonight."<br>You: "No worries at all! Are you free Thursday instead? Or maybe this weekend?"</div>
+                        <div class="example-text">Her: "Something came up, I have to cancel."<br>You: "That's completely fine! Just let me know when you're free and we'll figure it out!"</div>
+                        <div class="example-text">Her: "I can't do tonight anymore."<br>You: "No problem! I'm free Monday, Wednesday, or Saturday—which works best for you?"</div>
+                    </div>
+                </div>
+                <div class="damage-box">
+                    <h3>WHY THIS KILLS YOUR CHANCES</h3>
+                    <p>You've communicated you have nothing better to do and no standards for how people treat you. She now knows she can cancel without consequence—so she will, repeatedly. You're training her to disrespect your time by rewarding bad behavior with continued pursuit.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="response">
+            <div class="response-bg">02</div>
+            <div class="response-content">
+                <div class="response-header">
+                    <div class="response-num"><span>02</span></div>
+                    <span class="response-tag">DON'T DO THIS</span>
+                </div>
+                <h2>DON'T SEND MULTIPLE MESSAGES OR FOLLOW UP</h2>
+                <p>She cancels. You respond. Then you send another message explaining you understand. Then another checking if she's okay. Then maybe one more just to "see if she got your message." <strong>Every additional text after the first makes you look more desperate and needy.</strong></p>
+                <p>Multiple messages communicate panic. You're afraid of losing her, so you keep talking to maintain connection. <em>But that fear is exactly what repels her. Confident men respond once and move on with their lives.</em></p>
+                <p>One response. That's it. Then silence. If she wants to see you, she'll reach out.</p>
+                <div class="example-box">
+                    <h3>WHAT THIS LOOKS LIKE</h3>
+                    <div class="example-content">
+                        <div class="example-text">Her: "I can't make it tonight."<br>You: "Oh okay no worries!"<br>You: "I totally understand things come up"<br>You: "Just let me know when you're free!"<br>You: "Hope everything is okay?"</div>
+                        <div class="example-text">Her: "Something came up, sorry!"<br>You: "All good!"<br>[5 minutes later] You: "Hey did you see my message?"<br>[10 minutes later] You: "No pressure just checking in"</div>
+                        <div class="example-text">Her: "I have to cancel."<br>You: "Okay!"<br>You: "Are you sure you can't make it?"<br>You: "Even for just coffee?"<br>You: "We could do something shorter if that helps"</div>
+                    </div>
+                </div>
+                <div class="damage-box">
+                    <h3>WHY THIS KILLS YOUR CHANCES</h3>
+                    <p>Multiple messages reveal desperation and lack of self-control. She cancelled—and instead of being unbothered, you're flooding her phone trying to salvage the situation. This confirms you're low-value and too invested. Each additional text lowers her attraction exponentially.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="response">
+            <div class="response-bg">03</div>
+            <div class="response-content">
+                <div class="response-header">
+                    <div class="response-num"><span>03</span></div>
+                    <span class="response-tag">DON'T DO THIS</span>
+                </div>
+                <h2>DON'T BE OVERLY UNDERSTANDING AND ACCOMMODATING</h2>
+                <p>She cancels last minute and you respond with excessive empathy. "I totally understand!" "No worries at all, these things happen!" "Don't even stress about it!" <strong>This level of understanding communicates you have no standards and accept being disrespected.</strong></p>
+                <p>Boundaries matter. When someone cancels last minute, it's disrespectful of your time—period. Being overly understanding signals you don't value yourself. <em>High-value men aren't angry, but they're also not thrilled about wasted time.</em></p>
+                <p>You don't need to be rude, but you don't need to be their therapist either. Acknowledge without emotion and move on.</p>
+                <div class="example-box">
+                    <h3>WHAT THIS LOOKS LIKE</h3>
+                    <div class="example-content">
+                        <div class="example-text">Her: "I'm so sorry I can't make it!"<br>You: "Oh my gosh don't even worry about it! I completely understand! Life gets crazy and I know how stressful things can be. Seriously no big deal at all!"</div>
+                        <div class="example-text">Her: "Something came up."<br>You: "That's totally fine! I know these things happen and I'm not upset at all. Take all the time you need and we can reschedule whenever works for you!"</div>
+                        <div class="example-text">Her: "Can't do tonight."<br>You: "Completely understandable! I hope everything is okay! Let me know if there's anything I can do to help!"</div>
+                    </div>
+                </div>
+                <div class="damage-box">
+                    <h3>WHY THIS KILLS YOUR CHANCES</h3>
+                    <p>Excessive understanding looks like desperation disguised as kindness. You're so afraid of seeming upset that you're going overboard to prove you're fine—which proves you're not. She sees through it. You've shown her you'll accept anything because you don't respect yourself enough to have boundaries.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="response">
+            <div class="response-bg">04</div>
+            <div class="response-content">
+                <div class="response-header">
+                    <div class="response-num"><span>04</span></div>
+                    <span class="response-tag">DON'T DO THIS</span>
+                </div>
+                <h2>DON'T GET EMOTIONAL OR ANGRY</h2>
+                <p>The opposite extreme is just as bad. She cancels and you respond with anger, guilt trips, or passive-aggressive comments. "Wow, really?" "This is the second time." "I guess my time doesn't matter." <strong>Emotional responses communicate you're hurt—which means she has power over you.</strong></p>
+                <p>Getting upset reveals you're too invested. You care too much about someone you barely know. <em>Men who have options and abundance don't get emotional when one woman flakes—they move on to the next without drama.</em></p>
+                <p>Stay calm. Stay detached. Anger and guilt are both forms of neediness. Neither is attractive.</p>
+                <div class="example-box">
+                    <h3>WHAT THIS LOOKS LIKE</h3>
+                    <div class="example-content">
+                        <div class="example-text">Her: "I can't make it tonight."<br>You: "Seriously? You're canceling again? Do you not respect my time at all?"</div>
+                        <div class="example-text">Her: "Something came up."<br>You: "Right. Something always comes up with you. I rearranged my entire schedule for this."</div>
+                        <div class="example-text">Her: "I have to cancel."<br>You: "Cool. Don't bother reaching out again."<br>[5 minutes later] You: "I was really looking forward to this you know."</div>
+                    </div>
+                </div>
+                <div class="damage-box">
+                    <h3>WHY THIS KILLS YOUR CHANCES</h3>
+                    <p>Emotional reactions prove she got to you. You're hurt, which means you were invested, which means you don't have other options. Anger, guilt trips, and passive-aggression all communicate the same thing: you're needy, reactive, and not in control of your emotions. She'll never respect that.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="bottom-block">
+            <p>Four responses that guarantee she never reschedules. Don't immediately offer to reschedule—remove the consequence for canceling. Don't send multiple messages or follow up—one response then silence. Don't be overly understanding and accommodating—boundaries matter. Don't get emotional or angry—detachment is power. The right response is simple: acknowledge briefly without emotion, don't reschedule for her, and move on with your life. If she wants another chance, she'll earn it by reaching out. If not, you didn't lose anything worth keeping.</p>
+        </div>
+
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Ready to Handle Every Situation With High-Value Confidence?</h2>
+                <p>Check the link in my Instagram bio for my <strong>Flirt With Her 2.0</strong> course—master every dynamic that keeps you in the position of power.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2025 ALL RIGHTS RESERVED</p>
+    </footer>
+
+</body>
+</html>
